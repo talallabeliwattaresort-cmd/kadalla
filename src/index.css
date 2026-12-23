@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mahogany-950: #240d09;
+  --color-mahogany-900: #3a150f;
+  --color-mahogany-800: #521e15;
+  --color-mahogany-700: #6e2b1e;
+  --color-mahogany-600: #873a29;
+  --color-mahogany-500: #9d4c36;
+  --color-mahogany-100: #f4ebe6;
+  --color-mahogany-50: #faf7f4;
+
+  --color-ink-900: #1c1310;
+  --color-ink-700: #3d2f29;
+  --color-ink-500: #56463f;
+
+  --color-stone-200: #e5dcd4;
+  --color-stone-100: #f3eee9;
+}
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-subtle: #faf7f4;
+  --bg-surface: #f5f0eb;
+  --ink-primary: #1c1310;
+  --ink-secondary: #56463f;
+  --border-hairline: #e5dcd4;
+  --accent-mahogany: #521e15;
+  --accent-mahogany-hover: #6e2b1e;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  scroll-behavior: auto;
+}
+
+html[data-large-text="true"] {
+  font-size: 112.5%;
+}
+
+html[data-high-contrast="true"] {
+  --bg-canvas: #ffffff;
+  --bg-subtle: #ffffff;
+  --bg-surface: #f4f1ee;
+  --ink-primary: #000000;
+  --ink-secondary: #1c1310;
+  --border-hairline: #3a150f;
+  --accent-mahogany: #3a150f;
+  --accent-mahogany-hover: #240d09;
+}
+
+html[data-high-contrast="true"] body {
+  color: #000000;
+  background-color: #ffffff;
+}
+
+html[data-high-contrast="true"] a,
+html[data-high-contrast="true"] button {
+  text-underline-offset: 4px;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #521e15;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.dark-surface :focus-visible {
+  outline: 2px solid #faf7f4;
+  outline-offset: 3px;
+}
+
+/* Balanced headlines to eliminate orphan trailing words */
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Rich subtle mahogany timber grain texture for dark mahogany architectural surfaces */
+.texture-mahogany-grain {
+  background-color: #240d09;
+  background-image:
+    radial-gradient(ellipse at 18% 0%, rgba(157, 76, 54, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(110, 43, 30, 0.28) 0%, transparent 58%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Cg fill='none' stroke='%23e8c6b3' stroke-opacity='0.065' stroke-width='1.1'%3E%3Cpath d='M0 24 C 110 12, 220 38, 420 20'/%3E%3Cpath d='M0 54 C 140 44, 270 68, 420 48'/%3E%3Cpath d='M0 88 C 95 76, 260 102, 420 82'/%3E%3Cpath d='M0 124 C 150 112, 290 136, 420 118'/%3E%3Cpath d='M0 162 C 120 150, 240 176, 420 156'/%3E%3Cpath d='M0 198 C 140 186, 280 212, 420 192'/%3E%3Cpath d='M0 228 C 115 218, 250 238, 420 222'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover, cover, 420px 240px;
+}
+
+/* Subtle natural Sri Lankan woven linen & travertine surface texture for white/alabaster bands */
+.texture-linen-subtle {
+  background-color: #faf7f4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23521e15' stroke-opacity='0.032' stroke-width='0.75'%3E%3Cpath d='M0 16 H64 M0 32 H64 M0 48 H64'/%3E%3Cpath d='M16 0 V64 M32 0 V64 M48 0 V64'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Subtle fine architectural wood-grain accent bar */
+.texture-mahogany-band {
+  background-color: #3a150f;
+  background-image:
+    linear-gradient(125deg, rgba(135, 58, 41, 0.24) 0%, rgba(36, 13, 9, 0.15) 60%, rgba(157, 76, 54, 0.18) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120' viewBox='0 0 360 120'%3E%3Cg fill='none' stroke='%23f4ebe6' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M0 20 Q 120 8, 240 24 T 360 16'/%3E%3Cpath d='M0 52 Q 110 40, 230 58 T 360 48'/%3E%3Cpath d='M0 88 Q 130 76, 250 92 T 360 84'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Reduced motion global safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Skip link accessibility */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 100;
+  background-color: #521e15;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 10px 25px rgba(36, 13, 9, 0.22);
+  transition: top 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kadalla — Sri Lankan Furniture, Mattresses & Power Tools",
+  "description": "Kadalla is a Sri Lankan house of craft offering solid mahogany furniture, natural Ceylon latex mattresses, and precision workshop power tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
